@@ -448,5 +448,53 @@
     "checks": [
       "Format, lint, types, tests and build"
     ]
+  },
+  "FynraFinance": {
+    "kind": "production",
+    "public": true,
+    "description": "FynraFinance: finanse firmy Monorise w przeglądarce, wydatki i budżety wzorem Pleo i Spendesk",
+    "homepage": "https://monorise.studio",
+    "topics": [
+      "monorise",
+      "finance",
+      "expense-management",
+      "budgeting",
+      "nextjs",
+      "prisma",
+      "postgresql"
+    ],
+    "areas": [
+      {
+        "name": "web",
+        "description": "Aplikacja w przeglądarce na fynrafinance.monorise.studio"
+      },
+      {
+        "name": "server",
+        "description": "API i serwer fynra.monorise.studio"
+      },
+      {
+        "name": "expenses",
+        "description": "Wydatki, dokumenty, akceptacje i rozliczenia"
+      },
+      {
+        "name": "budgets",
+        "description": "Budżety jednostek, przychody, plan a wykonanie"
+      },
+      {
+        "name": "reports",
+        "description": "Raporty według jednostek i eksport dla biura rachunkowego"
+      },
+      {
+        "name": "website",
+        "description": "Strona produktu na fynra.monorise.studio"
+      },
+      {
+        "name": "design",
+        "description": "Wygląd, ekrany, UX"
+      }
+    ],
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   }
 }
