@@ -11,8 +11,8 @@ const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, A
 const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 const fonts = `.sans{font-family:${SANS}}.mono{font-family:${MONO}}`;
 
-// Znak Monorise: kopia icons/monorise/monorise.svg z Monorise-Team/MonoriseIcons (jedno źródło ikon). Odświeżenie:
-// curl -o scripts/brand/monorise.svg https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/monorise/monorise.svg
+// Znak Monorise: kopia icons/monorise/monorise.svg z Monorise-Team/MonoriseAssets (jedno źródło ikon). Odświeżenie:
+// curl -o scripts/brand/monorise.svg https://raw.githubusercontent.com/Monorise-Team/MonoriseAssets/refs/heads/main/icons/monorise/monorise.svg
 const brandMark = (x, y, size) =>
   readFileSync(new URL("./brand/monorise.svg", import.meta.url), "utf8")
     .trim()
@@ -131,7 +131,7 @@ write(
     <text x="28" y="16.5" fill="#cbd5e1" class="mono" font-size="10.5" font-weight="700" letter-spacing=".06em">MONORISE TEAM · PL</text>
   </g>
 
-  <!-- mark: the official Monorise tile from MonoriseIcons -->
+  <!-- mark: the official Monorise tile from MonoriseAssets -->
   ${brandMark(52, 92, 128)}
 
   <!-- copy -->

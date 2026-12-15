@@ -49,30 +49,30 @@
 <table border="0" width="100%">
   <tr>
     <td align="center" width="20%" valign="top">
-      <a href="https://github.com/Monorise-Team/KivoTasks"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/products/kivotasks/kivotasks-brand.svg" width="72" height="72" alt="KivoTasks" /></a>
+      <a href="https://github.com/Monorise-Team/KivoTasks"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseAssets/refs/heads/main/icons/products/kivotasks/kivotasks-brand.svg" width="72" height="72" alt="KivoTasks" /></a>
       <p><b>KivoTasks</b><br/><sub>Zadania, sprinty i projekty</sub></p>
     </td>
     <td align="center" width="20%" valign="top">
-      <a href="https://github.com/Monorise-Team/TimoTime"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/products/timotime/timotime-brand.svg" width="72" height="72" alt="TimoTime" /></a>
+      <a href="https://github.com/Monorise-Team/TimoTime"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseAssets/refs/heads/main/icons/products/timotime/timotime-brand.svg" width="72" height="72" alt="TimoTime" /></a>
       <p><b>TimoTime</b><br/><sub>Rejestracja czasu pracy i grafiki</sub></p>
     </td>
     <td align="center" width="20%" valign="top">
-      <a href="https://github.com/Monorise-Team/HiraHR"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/products/hirahr/hirahr-brand.svg" width="72" height="72" alt="HiraHR" /></a>
+      <a href="https://github.com/Monorise-Team/HiraHR"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseAssets/refs/heads/main/icons/products/hirahr/hirahr-brand.svg" width="72" height="72" alt="HiraHR" /></a>
       <p><b>HiraHR</b><br/><sub>Kadry, urlopy i dokumenty HR</sub></p>
     </td>
     <td align="center" width="20%" valign="top">
-      <a href="https://github.com/Monorise-Team/FynraFinance"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/products/fynrafinance/fynrafinance-brand.svg" width="72" height="72" alt="FynraFinance" /></a>
+      <a href="https://github.com/Monorise-Team/FynraFinance"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseAssets/refs/heads/main/icons/products/fynrafinance/fynrafinance-brand.svg" width="72" height="72" alt="FynraFinance" /></a>
       <p><b>FynraFinance</b><br/><sub>Finanse, faktury i rozliczenia</sub></p>
     </td>
     <td align="center" width="20%" valign="top">
-      <a href="https://github.com/Monorise-Team/AvenMail"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/products/avenmail/avenmail-brand.svg" width="72" height="72" alt="AvenMail" /></a>
+      <a href="https://github.com/Monorise-Team/AvenMail"><img src="https://raw.githubusercontent.com/Monorise-Team/MonoriseAssets/refs/heads/main/icons/products/avenmail/avenmail-brand.svg" width="72" height="72" alt="AvenMail" /></a>
       <p><b>AvenMail</b><br/><sub>Poczta i komunikacja firmowa</sub></p>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <sub>🎨 Ikony i znaki w każdym motywie: <a href="https://monorise-team.github.io/MonoriseIcons/">podgląd MonoriseIcons</a></sub>
+  <sub>🎨 Ikony i znaki w każdym motywie: <a href="https://monorise-team.github.io/monorise-assets/">podgląd MonoriseAssets</a></sub>
 </p>
 
 </div>
