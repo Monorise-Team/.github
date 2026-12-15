@@ -151,6 +151,39 @@
       "Format, lint, types, tests and build"
     ]
   },
+  "MonoriseIcons": {
+    "kind": "main",
+    "public": true,
+    "description": "Ikony i znaki Monorise oraz produktów: generator SVG i PNG, motywy kolorystyczne, podgląd na GitHub Pages",
+    "homepage": "https://monorise-team.github.io/MonoriseIcons/",
+    "topics": [
+      "monorise",
+      "icons",
+      "svg",
+      "brand",
+      "design-system",
+      "github-pages"
+    ],
+    "areas": [
+      {
+        "name": "icons",
+        "description": "Ikony i znaki: generatory SVG i PNG"
+      },
+      {
+        "name": "themes",
+        "description": "Motywy kolorystyczne i domyślny motyw produktów"
+      },
+      {
+        "name": "pages",
+        "description": "Strona podglądu na GitHub Pages"
+      },
+      {
+        "name": "ci",
+        "description": "Workflow budowania ikon i publikacji"
+      }
+    ],
+    "checks": []
+  },
   "AvenMail": {
     "kind": "production",
     "public": true,
