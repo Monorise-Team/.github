@@ -151,18 +151,18 @@
       "Format, lint, types, tests and build"
     ]
   },
-  "MonoriseIcons": {
+  "MonoriseAssets": {
     "kind": "main",
     "public": true,
-    "description": "Ikony i znaki Monorise oraz produktów: generator SVG i PNG, motywy kolorystyczne, podgląd na GitHub Pages",
-    "homepage": "https://monorise-team.github.io/MonoriseIcons/",
+    "description": "Zasoby graficzne Monorise: ikony i znaki marki oraz produktów, tapety motywów; generatory i podgląd dla zespołu",
+    "homepage": "https://monorise-team.github.io/monorise-assets/",
     "topics": [
       "monorise",
+      "assets",
       "icons",
-      "svg",
+      "wallpapers",
       "brand",
-      "design-system",
-      "github-pages"
+      "design-system"
     ],
     "areas": [
       {
@@ -170,16 +170,42 @@
         "description": "Ikony i znaki: generatory SVG i PNG"
       },
       {
+        "name": "wallpapers",
+        "description": "Tapety motywów i ich generator"
+      },
+      {
         "name": "themes",
         "description": "Motywy kolorystyczne i domyślny motyw produktów"
       },
       {
         "name": "pages",
-        "description": "Strona podglądu na GitHub Pages"
+        "description": "Strony podglądu zasobów"
       },
       {
         "name": "ci",
-        "description": "Workflow budowania ikon i publikacji"
+        "description": "Workflow budowania zasobów"
+      }
+    ],
+    "checks": []
+  },
+  "monorise-team.github.io": {
+    "kind": "main",
+    "public": true,
+    "description": "Strona organizacji Monorise na GitHub Pages: podgląd zasobów pod /monorise-assets/, adres główny przekierowuje na monorise.studio",
+    "homepage": "https://monorise-team.github.io/monorise-assets/",
+    "topics": [
+      "monorise",
+      "github-pages",
+      "assets"
+    ],
+    "areas": [
+      {
+        "name": "pages",
+        "description": "Strona organizacji i podgląd zasobów"
+      },
+      {
+        "name": "ci",
+        "description": "Workflow publikacji strony"
       }
     ],
     "checks": []

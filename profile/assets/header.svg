@@ -70,7 +70,7 @@
     <text x="28" y="16.5" fill="#cbd5e1" class="mono" font-size="10.5" font-weight="700" letter-spacing=".06em">MONORISE TEAM · PL</text>
   </g>
 
-  <!-- mark: the official Monorise tile from MonoriseIcons -->
+  <!-- mark: the official Monorise tile from MonoriseAssets -->
   <svg x="52" y="92" width="128" height="128" viewBox="0 0 128 128" fill="none">
   <defs>
     <linearGradient id="monorise-bg" x1="0" y1="0" x2="0" y2="1">
