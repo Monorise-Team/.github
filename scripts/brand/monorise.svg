@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="monorise">
+  <defs>
+    <linearGradient id="monorise-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111326"/><stop offset="1" stop-color="#06070e"/>
+    </linearGradient>
+    <linearGradient id="monorise-br" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6366f1" stop-opacity=".48"/>
+      <stop offset=".52" stop-color="#c084fc" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="monorise-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="monorise-tc"><rect x="1" y="1" width="126" height="126" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#monorise-tc)">
+    <rect x="1" y="1" width="126" height="126" rx="28" fill="url(#monorise-bg)"/>
+    
+  <defs>
+    <linearGradient id="monorise-in-l" x1="20" y1="98" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="monorise-in-ld" x1="36" y1="30" x2="66" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#312e81" stop-opacity=".55"/><stop offset="1" stop-color="#1e1b4b" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="monorise-in-r" x1="54" y1="98" x2="108" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset=".52" stop-color="#c084fc"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="monorise-in-rs" x1="88" y1="30" x2="108" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity=".14"/><stop offset=".58" stop-color="#312e81" stop-opacity=".35"/><stop offset="1" stop-color="#1e1b4b" stop-opacity=".56"/>
+    </linearGradient>
+    <clipPath id="monorise-in-cl"><path d="M26.2 98L26.2 98Q23 98 23 94.8L23 33.2Q23 30 26.2 30L37.5 30Q39.5 30 40.37 31.8L60.55 73.78Q61.11 74.95 60.55 76.12L53.26 91.29Q52.69 92.46 52.13 91.29L40.06 66.2Q39.5 65.03 39.5 66.33L39.5 96.7Q39.5 98 38.2 98Z"/></clipPath>
+    <mask id="monorise-in-mr">
+      <path d="M62 89.27L62 89.27Q60 89.27 60.87 87.46L87.63 31.8Q88.5 30 90.5 30L101.8 30Q105 30 105 33.2L105 94.8Q105 98 101.8 98L89.8 98Q88.5 98 88.5 96.7L88.5 66.33Q88.5 65.03 87.94 66.2L77.71 87.46Q76.84 89.27 74.84 89.27Z" fill="#fff"/>
+      <rect x="60" y="41.5" width="54" height="2.2" fill="#000"/>
+      <rect x="60" y="48.5" width="54" height="3.1" fill="#000"/>
+      <rect x="60" y="56.7" width="54" height="4.0" fill="#000"/>
+    </mask>
+  </defs>
+  <path d="M26.2 98L26.2 98Q23 98 23 94.8L23 33.2Q23 30 26.2 30L37.5 30Q39.5 30 40.37 31.8L60.55 73.78Q61.11 74.95 60.55 76.12L53.26 91.29Q52.69 92.46 52.13 91.29L40.06 66.2Q39.5 65.03 39.5 66.33L39.5 96.7Q39.5 98 38.2 98Z" fill="url(#monorise-in-l)"/>
+  <path d="M39.5 30L39.5 30L61.11 74.95L52.69 92.46L39.5 65.03Z" fill="url(#monorise-in-ld)" clip-path="url(#monorise-in-cl)"/>
+  <g mask="url(#monorise-in-mr)">
+    <path d="M62 89.27L62 89.27Q60 89.27 60.87 87.46L87.63 31.8Q88.5 30 90.5 30L101.8 30Q105 30 105 33.2L105 94.8Q105 98 101.8 98L89.8 98Q88.5 98 88.5 96.7L88.5 66.33Q88.5 65.03 87.94 66.2L77.71 87.46Q76.84 89.27 74.84 89.27Z" fill="url(#monorise-in-r)"/>
+    <path d="M88.5 30L88.5 30L105 30L105 98L88.5 98Z" fill="url(#monorise-in-rs)"/>
+  </g>
+    <rect x="1" y="1" width="126" height="126" rx="28" fill="url(#monorise-sheen)"/>
+  </g>
+  <rect x="1" y="1" width="126" height="126" rx="28" stroke="url(#monorise-br)" stroke-width="1.3"/></svg>

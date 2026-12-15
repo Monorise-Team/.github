@@ -1,14 +1,22 @@
 // Generates the Monorise organization profile SVG assets.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const out = process.argv[2] ?? new URL("../profile/assets/", import.meta.url).pathname;
+const out = process.argv[2] ?? fileURLToPath(new URL("../profile/assets/", import.meta.url));
 mkdirSync(out, { recursive: true });
 const write = (name, svg) => writeFileSync(join(out, name), svg.trim() + "\n");
 
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 const fonts = `.sans{font-family:${SANS}}.mono{font-family:${MONO}}`;
+
+// Znak Monorise: kopia icons/monorise/monorise.svg z Monorise-Team/MonoriseIcons (jedno źródło ikon). Odświeżenie:
+// curl -o scripts/brand/monorise.svg https://raw.githubusercontent.com/Monorise-Team/MonoriseIcons/refs/heads/main/icons/monorise/monorise.svg
+const brandMark = (x, y, size) =>
+  readFileSync(new URL("./brand/monorise.svg", import.meta.url), "utf8")
+    .trim()
+    .replace(/^<svg[^>]*>/, `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 128 128" fill="none">`);
 
 // ---------- header ----------
 const chips = [
@@ -70,12 +78,6 @@ write(
     <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#1a1d33" stop-opacity=".9"/><stop offset="1" stop-color="#0e1022" stop-opacity=".9"/>
     </linearGradient>
-    <linearGradient id="mark" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#c084fc"/><stop offset="1" stop-color="#fbbf24"/>
-    </linearGradient>
-    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#fde68a"/><stop offset=".6" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
     <radialGradient id="a1" cx=".18" cy=".35" r=".55"><stop offset="0" stop-color="#6366f1" stop-opacity=".32"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
     <radialGradient id="a2" cx=".82" cy=".28" r=".55"><stop offset="0" stop-color="#c026d3" stop-opacity=".24"/><stop offset="1" stop-color="#c026d3" stop-opacity="0"/></radialGradient>
     <radialGradient id="a3" cx=".5" cy="1" r=".5"><stop offset="0" stop-color="#f59e0b" stop-opacity=".2"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
@@ -95,15 +97,11 @@ write(
     ${fonts}
     @keyframes breathe1{0%,100%{opacity:.55}50%{opacity:1}}
     @keyframes breathe2{0%,100%{opacity:1}50%{opacity:.5}}
-    @keyframes rise{0%,100%{transform:translateY(6px)}50%{transform:translateY(-6px)}}
-    @keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
     @keyframes ping{0%{r:4px;opacity:.9}100%{r:13px;opacity:0}}
     @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
     @keyframes type{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
     .a1{animation:breathe1 9s ease-in-out infinite}
     .a2{animation:breathe2 11s ease-in-out infinite}
-    .sun{animation:rise 5s ease-in-out infinite}
-    .halo{animation:glow 5s ease-in-out infinite}
     .ping{animation:ping 2s ease-out infinite}
     .cursor{animation:blink 1s step-end infinite}
     .line{opacity:0;animation:type .45s ease-out forwards}
@@ -133,15 +131,8 @@ write(
     <text x="28" y="16.5" fill="#cbd5e1" class="mono" font-size="10.5" font-weight="700" letter-spacing=".06em">MONORISE TEAM · PL</text>
   </g>
 
-  <!-- mark: a sunrise over an M-shaped ridge -->
-  <g transform="translate(52,92)">
-    <rect width="128" height="128" rx="30" fill="#0c0e1d" stroke="url(#mark)" stroke-width="1.6"/>
-    <circle cx="64" cy="58" r="34" fill="url(#sun)" opacity=".35" class="halo"/>
-    <g class="sun"><circle cx="64" cy="56" r="13" fill="url(#sun)"/></g>
-    <rect x="18" y="74" width="92" height="40" fill="#0c0e1d"/>
-    <path d="M22 100 V52 L64 84 L106 52 V100" stroke="url(#mark)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M30 108 H98" stroke="#2e3350" stroke-width="3" stroke-linecap="round"/>
-  </g>
+  <!-- mark: the official Monorise tile from MonoriseIcons -->
+  ${brandMark(52, 92, 128)}
 
   <!-- copy -->
   <g transform="translate(212,86)">
