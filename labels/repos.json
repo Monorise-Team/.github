@@ -111,6 +111,10 @@
         "description": "@monorise-team/ui: komponenty React"
       },
       {
+        "name": "mobile",
+        "description": "@monorise-team/mobile: logowanie i ekrany na telefonie"
+      },
+      {
         "name": "config",
         "description": "@monorise-team/config: ESLint, Prettier, TypeScript"
       },
@@ -473,6 +477,10 @@
       {
         "name": "server",
         "description": "API i serwer kivo.monorise.studio"
+      },
+      {
+        "name": "mobile",
+        "description": "Aplikacja na telefon: Expo"
       },
       {
         "name": "issues",
