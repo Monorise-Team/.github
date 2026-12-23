@@ -413,6 +413,45 @@
       }
     ]
   },
+  "MonoriseAdmin": {
+    "kind": "production",
+    "public": true,
+    "description": "MonoriseAdmin: panel operatorów Monorise, firmy, dostęp serwisowy i awaryjny",
+    "homepage": "https://monorise.studio",
+    "topics": [
+      "monorise",
+      "nextjs",
+      "admin-panel",
+      "oauth2",
+      "bff",
+      "passkeys"
+    ],
+    "areas": [
+      {
+        "name": "web",
+        "description": "Ekrany admin.monorise.studio (Next.js, BFF)"
+      },
+      {
+        "name": "auth",
+        "description": "Logowanie operatorów i sesja BFF"
+      },
+      {
+        "name": "organizations",
+        "description": "Firmy, ich stan i Owner"
+      },
+      {
+        "name": "support-access",
+        "description": "Dostęp serwisowy, awaryjny i tryb wsparcia"
+      },
+      {
+        "name": "design",
+        "description": "Wygląd i ekrany"
+      }
+    ],
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
+  },
   "KivoTasks": {
     "kind": "production",
     "public": true,
