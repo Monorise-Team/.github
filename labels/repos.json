@@ -602,5 +602,43 @@
     "checks": [
       "Format, lint, types, tests and build"
     ]
+  },
+  "MonoriseInfrastructure": {
+    "kind": "production",
+    "public": false,
+    "description": "Infrastruktura Monorise na AWS jako kod (OpenTofu): serwery testowe i produkcja",
+    "homepage": "https://monorise.studio",
+    "topics": [
+      "monorise",
+      "opentofu",
+      "aws",
+      "ecs-fargate",
+      "infrastructure-as-code"
+    ],
+    "areas": [
+      {
+        "name": "accounts",
+        "description": "Konto AWS, logowanie, koszty i stan infrastruktury"
+      },
+      {
+        "name": "network",
+        "description": "Sieć, load balancer, DNS i certyfikaty"
+      },
+      {
+        "name": "data",
+        "description": "Bazy, pliki, klucze i sekrety"
+      },
+      {
+        "name": "apps",
+        "description": "Serwery aplikacji i ich obrazy"
+      },
+      {
+        "name": "deployment",
+        "description": "Wdrożenia, zadania jednorazowe i automaty"
+      }
+    ],
+    "checks": [
+      "Format, validate and plan"
+    ]
   }
 }
