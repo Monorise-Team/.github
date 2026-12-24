@@ -37,7 +37,7 @@ Produkty, MonorisePortal i MonoriseAdmin działają na serwerach jako obrazy kon
 
 Workflow buduje na ARM obraz `web` (serwer) i w produkcie `tools` (migracje, rejestracja uprawnień). Potem uruchamia je z pustą bazą założoną przez konto bez superużytkownika i przyjmującą tylko połączenia szyfrowane, atrapą Core i ustawieniami produkcyjnymi: sprawdza kontrolę stanu, strony, logowanie, odczyt danych z bazy i zamknięcie serwera. Niczego nie wysyła.
 
-Certyfikaty baz AWS (RDS, Frankfurt) są w obrazach w `/etc/ssl/rds.pem`, a adres bazy na serwerze kończy się na `?sslmode=verify-full&sslrootcert=/etc/ssl/rds.pem`.
+Certyfikaty baz AWS (RDS, Frankfurt) są w obrazach w `/etc/ssl/rds.pem`, a adres bazy na serwerze kończy się na `?sslmode=verify-full&sslrootcert=/etc/ssl/rds.pem`. Migracje Prismy potrzebują jeszcze `&sslaccept=strict&sslcert=/etc/ssl/rds.pem`, bo bez tego nie sprawdzają certyfikatu.
 
 Zmianę przepisu wypróbuj w jednym repozytorium przed scaleniem: wskaż tam na chwilę swoją gałąź w `uses: …@<gałąź>` i w `recipe-ref`. MonoriseCore ma własny `Dockerfile`, bo składa się z kilku serwerów.
 
