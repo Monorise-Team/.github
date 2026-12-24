@@ -5,16 +5,29 @@
     "public": true,
     "description": "Wspólny proces organizacji Monorise: formularze, workflow, etykiety i zasady dla agentów AI",
     "homepage": "https://monorise.studio",
-    "topics": ["monorise", "github-actions", "issue-templates", "ai-agents"],
+    "topics": [
+      "monorise",
+      "github-actions",
+      "issue-templates",
+      "ai-agents"
+    ],
     "areas": [],
-    "checks": ["check"]
+    "checks": [
+      "check"
+    ]
   },
   "MonoriseDocumentation": {
     "kind": "main",
     "public": false,
     "description": "Dokumentacja architektury ekosystemu Monorise: decyzje (ADR), modele danych, standardy i plan budowy",
     "homepage": "https://monorise.studio",
-    "topics": ["monorise", "architecture", "adr", "documentation", "openapi"],
+    "topics": [
+      "monorise",
+      "architecture",
+      "adr",
+      "documentation",
+      "openapi"
+    ],
     "areas": [
       {
         "name": "adr",
@@ -44,7 +57,13 @@
     "public": true,
     "description": "Strona wizytówka monorise.studio (Next.js, PL i EN)",
     "homepage": "https://monorise.studio",
-    "topics": ["monorise", "website", "nextjs", "tailwindcss", "static-site"],
+    "topics": [
+      "monorise",
+      "website",
+      "nextjs",
+      "tailwindcss",
+      "static-site"
+    ],
     "areas": [
       {
         "name": "website",
@@ -63,7 +82,9 @@
         "description": "Kontrole, wdrożenia, Vercel"
       }
     ],
-    "checks": ["Lint, types and build"]
+    "checks": [
+      "Lint, types and build"
+    ]
   },
   "MonoriseShared": {
     "kind": "production",
@@ -130,7 +151,9 @@
         "description": "Wersje, publikacja w GitHub Packages, CI"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "MonoriseAssets": {
     "kind": "main",
@@ -174,7 +197,11 @@
     "public": true,
     "description": "Strona organizacji Monorise na GitHub Pages: podgląd zasobów pod /monorise-assets/, adres główny przekierowuje na monorise.studio",
     "homepage": "https://monorise-team.github.io/monorise-assets/",
-    "topics": ["monorise", "github-pages", "assets"],
+    "topics": [
+      "monorise",
+      "github-pages",
+      "assets"
+    ],
     "areas": [
       {
         "name": "pages",
@@ -236,7 +263,9 @@
         "description": "Wygląd, ekrany, UX"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "MonoriseCore": {
     "kind": "production",
@@ -287,7 +316,9 @@
         "description": "Bezpieczeństwo i separacja danych firm"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "TimoTime": {
     "kind": "production",
@@ -326,7 +357,9 @@
         "description": "Wygląd, ekrany, UX"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"],
+    "checks": [
+      "Format, lint, types, tests and build"
+    ],
     "description": "TimoTime: ewidencja czasu pracy Monorise w przeglądarce i na telefonie",
     "homepage": "https://monorise.studio",
     "topics": [
@@ -341,10 +374,18 @@
   "MonorisePortal": {
     "kind": "production",
     "public": true,
-    "checks": ["Format, lint, types, tests and build"],
+    "checks": [
+      "Format, lint, types, tests and build"
+    ],
     "description": "MonorisePortal: panel klienta Monorise do zarządzania firmą, pracownikami, rolami i dostępem do aplikacji",
     "homepage": "https://monorise.studio",
-    "topics": ["monorise", "nextjs", "admin-panel", "oauth2", "bff"],
+    "topics": [
+      "monorise",
+      "nextjs",
+      "admin-panel",
+      "oauth2",
+      "bff"
+    ],
     "areas": [
       {
         "name": "web",
@@ -411,7 +452,9 @@
         "description": "Wygląd i ekrany"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "KivoTasks": {
     "kind": "production",
@@ -460,7 +503,9 @@
         "description": "Wygląd, ekrany, UX"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "HiraHR": {
     "kind": "production",
@@ -506,7 +551,9 @@
         "description": "Wygląd, ekrany, UX"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "FynraFinance": {
     "kind": "production",
@@ -552,7 +599,9 @@
         "description": "Wygląd, ekrany, UX"
       }
     ],
-    "checks": ["Format, lint, types, tests and build"]
+    "checks": [
+      "Format, lint, types, tests and build"
+    ]
   },
   "MonoriseInfrastructure": {
     "kind": "production",
@@ -575,13 +624,21 @@
         "name": "network",
         "description": "Sieć, load balancer, DNS i certyfikaty"
       },
-      { "name": "data", "description": "Bazy, pliki, klucze i sekrety" },
-      { "name": "apps", "description": "Serwery aplikacji i ich obrazy" },
+      {
+        "name": "data",
+        "description": "Bazy, pliki, klucze i sekrety"
+      },
+      {
+        "name": "apps",
+        "description": "Serwery aplikacji i ich obrazy"
+      },
       {
         "name": "deployment",
         "description": "Wdrożenia, zadania jednorazowe i automaty"
       }
     ],
-    "checks": ["Format, validate and plan"]
+    "checks": [
+      "Format, validate and plan"
+    ]
   }
 }
