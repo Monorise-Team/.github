@@ -1,0 +1,56 @@
+# Obraz aplikacji Next.js (produkty, MonorisePortal, MonoriseAdmin) na procesorze ARM, takim jak w AWS (ADR-0066,
+# ADR-0125), i jego próba bez AWS (containers/smoke.mjs). Nic nie wysyła; wdrożenia dojdą z MonoriseInfrastructure.
+#
+# Repozytorium ma `apps/web/container.json` i wywołuje workflow jedną linijką:
+#
+#   jobs:
+#     web:
+#       uses: Monorise-Team/.github/.github/workflows/containers.yml@main
+#
+# Wywołujący nadaje uprawnienia `contents: read` i `packages: read` (prywatne paczki @monorise-team/*).
+
+name: Containers
+
+on:
+  workflow_call:
+    inputs:
+      recipe-ref:
+        description: Gałąź Monorise-Team/.github z przepisem; inna niż main tylko podczas zmian przepisu
+        type: string
+        default: main
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  image:
+    name: Build and run image
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Checkout the shared recipe
+        uses: actions/checkout@v5
+        with:
+          repository: Monorise-Team/.github
+          ref: ${{ inputs.recipe-ref }}
+          path: .monorise
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Build
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          targets=web
+          if jq --exit-status .product apps/web/container.json > /dev/null; then targets="tools web"; fi
+          for target in $targets; do
+            docker build --file .monorise/containers/web.Dockerfile --target "$target" \
+              --secret id=github_packages_token,env=GITHUB_PACKAGES_TOKEN --tag "monorise-app-$target" .
+          done
+          docker image ls --filter "reference=monorise-app-*"
+      - name: Run
+        run: node .monorise/containers/smoke.mjs monorise-app

@@ -1,0 +1,19 @@
+# Do budowania obrazu trafia tylko kod aplikacji w przeglądarce: bez zależności, wyników, sekretów i lokalnych danych
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/.data
+**/.env
+**/.env.*
+**/*.log
+**/*.tsbuildinfo
+**/src/generated
+apps/mobile
+apps/desktop
+.git
+.github
+.monorise
+.claude
+.husky
+.DS_Store
