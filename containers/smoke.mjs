@@ -10,13 +10,14 @@
  *   health   ścieżka kontroli stanu dla load balancera,
  *   product  tylko produkty: klucz (key), klient OAuth (clientId), baza (database) i trasa API czytająca bazę (read).
  *
- * Produkt dostaje pustą bazę założoną kontem o prawach takich jak konto główne RDS, migracje i rejestrację uprawnień
- * z obrazu `tools` oraz atrapę Core (fake-core.mjs). Wszystko działa w osobnej sieci Dockera i znika po próbie.
+ * Produkt dostaje pustą bazę założoną kontem o prawach takich jak konto główne RDS, która tak jak RDS przyjmuje tylko
+ * połączenia szyfrowane, migracje i rejestrację uprawnień z obrazu `tools` oraz atrapę Core (fake-core.mjs). Wszystko działa w osobnej sieci Dockera i znika po próbie.
  */
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { request as httpRequest } from "node:http";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const images = process.argv[2];
@@ -65,12 +66,52 @@ function psql(user, sql) {
   return docker([...args, "--quiet", "--set", "ON_ERROR_STOP=1"], { input: sql });
 }
 
-const database = (role) =>
-  `postgresql://${product.database}_${role}:${product.database}_${role}@${names.database}:5432/${product.database}`;
+/** Certyfikat bazy tej próby; w kontenerach zastępuje certyfikaty RDS. */
+const certificates = mkdtempSync(join(tmpdir(), `${run}-`));
+const DATABASE_CA = "/etc/ssl/smoke.pem";
+const trustDatabase = product ? ["--volume", `${join(certificates, "server.crt")}:${DATABASE_CA}:ro`] : [];
+
+/** Włącza TLS i odrzuca połączenia nieszyfrowane, jak RDS (`rds.force_ssl`). */
+function requireTls() {
+  const [key, crt] = ["server.key", "server.crt"].map((file) => join(certificates, file));
+  const subject = ["-subj", `/CN=${names.database}`, "-addext", `subjectAltName=DNS:${names.database}`];
+  const request = ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", ...subject];
+  execFileSync("openssl", [...request, "-keyout", key, "-out", crt], { stdio: "ignore" });
+  const data = "/var/lib/postgresql/data";
+  const asPostgres = (command, input) =>
+    docker(["exec", "--interactive", "--user", "postgres", names.database, "sh", "-c", command], { input });
+  asPostgres(`umask 077 && cat > ${data}/server.key`, readFileSync(key));
+  asPostgres(`umask 077 && cat > ${data}/server.crt`, readFileSync(crt));
+  asPostgres(`sed -i 's/^host all all all/hostssl all all all/' ${data}/pg_hba.conf`);
+  psql("postgres", "ALTER SYSTEM SET ssl = on;");
+  psql("postgres", "SELECT pg_reload_conf();");
+}
+
+const database = (role, options = `?sslmode=verify-full&sslrootcert=${DATABASE_CA}`) => {
+  const { database: name } = product;
+  return `postgresql://${name}_${role}:${name}_${role}@${names.database}:5432/${name}${options}`;
+};
+
+/** Bez szyfrowania i z obcym certyfikatem baza ma być niedostępna. Łączy się paczka bazy, tak jak na serwerze. */
+function expectRefusals() {
+  const connect = `import { createDb } from "./packages/db/dist/index.js";
+    const db = createDb(process.env.DATABASE_URL);
+    await db.$queryRaw\`SELECT 1\`.then(() => console.log("polaczono"), () => console.log("odmowa"));
+    await db.$disconnect();`;
+  for (const options of ["", "?sslmode=verify-full&sslrootcert=/etc/ssl/rds.pem"]) {
+    const answer = tools({ DATABASE_URL: database("app", options) }, [
+      "node",
+      "--input-type=module",
+      "--eval",
+      connect,
+    ]);
+    if (answer !== "odmowa") fail(`Baza przyjęła połączenie „${options}”: ${answer}`);
+  }
+}
 
 /** Polecenia z obrazu `tools`: jednorazowe, w sieci próby. */
 const tools = (values, command) =>
-  docker(["run", "--rm", "--network", run, ...env(values), `${images}-tools`, ...command]);
+  docker(["run", "--rm", "--network", run, ...trustDatabase, ...env(values), `${images}-tools`, ...command]);
 
 /** Żądanie tak, jak przekazuje je load balancer: adres kontenera, a nazwa strony tylko w nagłówkach. */
 function call(host, path, headers = {}) {
@@ -103,6 +144,12 @@ async function startProduct() {
   await until("baza", () => psql("postgres", "SELECT 1"));
   psql("postgres", "CREATE ROLE rds_master LOGIN PASSWORD 'postgres' NOSUPERUSER CREATEDB CREATEROLE;");
   psql("rds_master", readFileSync("docker/postgres-init.sql", "utf8"));
+
+  requireTls();
+  await until("baza z TLS", () => psql("postgres", "SHOW ssl;").includes("on"));
+
+  step("Bez szyfrowania i z obcym certyfikatem baza jest niedostępna");
+  expectRefusals();
 
   step("Migracje z obrazu tools");
   tools({ DATABASE_URL: database("owner") }, ["pnpm", "--filter", "{./packages/db}", "run", "migrate:deploy"]);
@@ -153,7 +200,18 @@ function serverEnv() {
   return resolvedEnv;
 }
 
+/** Certyfikaty RDS trafiły do obrazu i czyta je zwykły użytkownik. */
+function expectRdsCertificates(image) {
+  const read = `const { X509Certificate } = require("node:crypto");
+    const all = require("node:fs").readFileSync("/etc/ssl/rds.pem", "utf8").match(/-----BEGIN[^]+?END CERTIFICATE-----/g);
+    if (!all.every((pem) => new X509Certificate(pem).subject.includes("Amazon RDS eu-central-1"))) process.exit(1);`;
+  docker(["run", "--rm", `${images}-${image}`, "node", "--eval", read]);
+}
+
 async function main() {
+  step("Certyfikaty bazy AWS są w obrazach");
+  for (const image of product ? ["tools", "web"] : ["web"]) expectRdsCertificates(image);
+
   docker(["network", "create", run]);
   const token = product ? await startProduct() : null;
 
@@ -168,6 +226,7 @@ async function main() {
   step("Start serwera z ustawieniami produkcyjnymi");
   docker([
     ...["run", "--detach", "--name", names.web, "--network", run, "--publish", "127.0.0.1::3000"],
+    ...trustDatabase,
     ...env(serverEnv()),
     `${images}-web`,
   ]);
@@ -245,4 +304,5 @@ try {
       // Sprzątanie po częściowej próbie
     }
   }
+  rmSync(certificates, { recursive: true, force: true });
 }

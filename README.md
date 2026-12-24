@@ -35,7 +35,9 @@ Produkty, MonorisePortal i MonoriseAdmin działają na serwerach jako obrazy kon
 - `apps/web/container.json`: ustawienia serwera do próby, strona bez logowania, ścieżka kontroli stanu, a w produkcie także klient OAuth, baza i trasa API, która ją czyta (opis pól w `containers/smoke.mjs`),
 - `.github/workflows/containers.yml`, który wywołuje `Monorise-Team/.github/.github/workflows/containers.yml@main` z uprawnieniami `contents: read` i `packages: read`.
 
-Workflow buduje na ARM obraz `web` (serwer) i w produkcie `tools` (migracje, rejestracja uprawnień). Potem uruchamia je z pustą bazą założoną przez konto bez superużytkownika, atrapą Core i ustawieniami produkcyjnymi: sprawdza kontrolę stanu, strony, logowanie, odczyt danych z bazy i zamknięcie serwera. Niczego nie wysyła.
+Workflow buduje na ARM obraz `web` (serwer) i w produkcie `tools` (migracje, rejestracja uprawnień). Potem uruchamia je z pustą bazą założoną przez konto bez superużytkownika i przyjmującą tylko połączenia szyfrowane, atrapą Core i ustawieniami produkcyjnymi: sprawdza kontrolę stanu, strony, logowanie, odczyt danych z bazy i zamknięcie serwera. Niczego nie wysyła.
+
+Certyfikaty baz AWS (RDS, Frankfurt) są w obrazach w `/etc/ssl/rds.pem`, a adres bazy na serwerze kończy się na `?sslmode=verify-full&sslrootcert=/etc/ssl/rds.pem`.
 
 Zmianę przepisu wypróbuj w jednym repozytorium przed scaleniem: wskaż tam na chwilę swoją gałąź w `uses: …@<gałąź>` i w `recipe-ref`. MonoriseCore ma własny `Dockerfile`, bo składa się z kilku serwerów.
 
