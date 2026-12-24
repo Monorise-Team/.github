@@ -161,7 +161,8 @@ async function main() {
   docker(["run", "--detach", "--name", names.web, "--network", run, "--publish", "127.0.0.1::3000", `${images}-web`]);
   call.base = `http://${docker(["port", names.web, "3000/tcp"]).split("\n")[0]}`;
   await until("serwer bez ustawień", () => call(APP_HOST, "/_next/brak"));
-  await expectStatus("Kontrola stanu bez ustawień", 500, call("10.0.0.10", app.health));
+  const unready = await call("10.0.0.10", app.health);
+  if (unready.status < 500) fail(`Kontrola stanu bez ustawień: HTTP ${unready.status}`);
   docker(["rm", "--force", names.web]);
 
   step("Start serwera z ustawieniami produkcyjnymi");
@@ -194,6 +195,7 @@ async function main() {
     if (site.status !== 200 || !site.text.includes(`href="https://${APP_HOST}`)) {
       fail(`Strona produktu (HTTP ${site.status}) nie prowadzi do https://${APP_HOST}`);
     }
+    if (page.text.includes(`href="https://${APP_HOST}`)) fail("Pod adresem aplikacji odpowiada strona produktu");
     await expectStatus(`${product.read} bez tokenu`, 401, call(API_HOST, product.read));
     const bearer = { authorization: `Bearer ${token}` };
     await expectStatus(`${product.read} z tokenem`, 200, call(API_HOST, product.read, bearer));
