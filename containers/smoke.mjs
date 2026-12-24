@@ -135,6 +135,18 @@ async function expectStatus(label, status, answer) {
   if (actual !== status) fail(`${label}: HTTP ${actual} zamiast ${status}\n${text.slice(0, 500)}`);
 }
 
+/** Migracje Prismy domyślnie tylko szyfrują połączenie; certyfikat sprawdzają dopiero z tymi ustawieniami. */
+function migrate(ca) {
+  const DATABASE_URL = `${database("owner")}&sslaccept=strict&sslcert=${ca}`;
+  try {
+    console.log(tools({ DATABASE_URL }, ["pnpm", "--filter", "{./packages/db}", "run", "migrate:deploy"]));
+    return true;
+  } catch (error) {
+    console.log(error.stdout);
+    return false;
+  }
+}
+
 async function startProduct() {
   step("Baza założona przez konto bez superużytkownika, jak w RDS");
   docker([
@@ -152,7 +164,8 @@ async function startProduct() {
   expectRefusals();
 
   step("Migracje z obrazu tools");
-  tools({ DATABASE_URL: database("owner") }, ["pnpm", "--filter", "{./packages/db}", "run", "migrate:deploy"]);
+  if (migrate("/etc/ssl/rds.pem")) fail("Migracje przyjęły bazę z obcym certyfikatem");
+  if (!migrate(DATABASE_CA)) fail("Migracje nieudane");
 
   step("Atrapa Core i rejestracja uprawnień produktu");
   const settings = {
