@@ -1,0 +1,120 @@
+# Wdrożenie na serwery testowe z gałęzi-wskaźnika `preview` (ADR-0097, ADR-0125). Działa w dwóch uruchomieniach:
+#   1. pull request wydania, „Run workflow” albo oznaczenie `preview-*` przesuwa `preview` do commita z `dev`,
+#   2. uruchomienie na `preview` buduje obrazy, sprawdza je i wdraża. AWS wpuszcza tylko tę gałąź.
+# Bez zmiennej repozytorium AWS_ACCOUNT_ID kończy się na przesunięciu gałęzi i nic nie wysyła.
+#
+# Repozytorium wywołuje go z pliku o nazwie `deploy-preview.yml` (README, „Wdrożenia na serwery testowe”).
+
+name: Deploy preview
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: Klucz aplikacji z modules/catalog w MonoriseInfrastructure, np. kivotasks
+        type: string
+        required: true
+      targets:
+        description: Cele z własnego Dockerfile; aplikacje ze wspólnym przepisem ich nie podają
+        type: string
+        default: ""
+      services:
+        description: Usługi do odświeżenia, gdy nie jest to jedna usługa o nazwie aplikacji
+        type: string
+        default: ""
+      recipe-ref:
+        description: Gałąź Monorise-Team/.github ze skryptami; inna niż main tylko podczas ich zmian
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  pointer:
+    name: Move the preview branch
+    if: >-
+      github.ref != 'refs/heads/preview' &&
+      (github.event_name != 'pull_request' ||
+      (github.head_ref == 'dev' && github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    concurrency: deploy-preview-pointer
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Checkout the shared scripts
+        uses: actions/checkout@v5
+        with:
+          repository: Monorise-Team/.github
+          ref: ${{ inputs.recipe-ref }}
+          path: .monorise
+          persist-credentials: false
+      - name: Move
+        env:
+          REQUESTED: ${{ github.event.pull_request.head.sha || github.event.inputs.ref || (github.event_name == 'push' && github.sha) || 'dev' }}
+        run: .monorise/containers/move-preview.sh "$REQUESTED"
+      # Wypchnięcie z GITHUB_TOKEN nie uruchamia workflow, więc wdrożenie startuje osobnym poleceniem
+      - name: Start the deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+        run: |
+          if [ -z "$AWS_ACCOUNT_ID" ]; then
+            echo "Wdrożenie pominięte: repozytorium nie ma jeszcze konta AWS (zmienna AWS_ACCOUNT_ID)." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit
+          fi
+          gh workflow run deploy-preview.yml --repo "$GITHUB_REPOSITORY" --ref preview
+
+  deploy:
+    name: Deploy to the test servers
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/preview' && vars.AWS_ACCOUNT_ID != ''
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    # Wdrożenia idą po kolei, bo migracje jednej bazy nie mogą biec dwa razy naraz
+    concurrency: deploy-preview-deploy
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Checkout the shared scripts
+        uses: actions/checkout@v5
+        with:
+          repository: Monorise-Team/.github
+          ref: ${{ inputs.recipe-ref }}
+          path: .monorise
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Build
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGETS: ${{ inputs.targets }}
+        run: .monorise/containers/build.sh "$TARGETS"
+      - name: Run
+        run: |
+          smoke=.monorise/containers/smoke.mjs
+          if [ ! -f apps/web/container.json ]; then smoke=scripts/container-smoke.mjs; fi
+          node "$smoke" monorise-app
+      # Dostęp do AWS dopiero po próbie obrazów
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: eu-central-1
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/monorise-staging-deploy-${{ inputs.app }}
+      - name: Deploy
+        env:
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+          COMMIT: ${{ github.sha }}
+          APP: ${{ inputs.app }}
+          SERVICES: ${{ inputs.services }}
+        run: .monorise/containers/deploy.sh "$APP" "$SERVICES"

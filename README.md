@@ -11,7 +11,7 @@ Wspólne pliki organizacji Monorise:
 | `templates/agents/` | wzorce wspólnych zasad dla agentów AI (`shared.md`, `GEMINI.md`, `copilot-instructions.md`, `sync-shared.yml`) |
 | `labels/` | wspólne etykiety (`common.json`: `dependencies`, `good first issue`, `help wanted`) oraz obszary `area:`, ustawienia i dane „About” każdego repozytorium (`repos.json`) |
 | `.github/workflows/` | automaty zgłoszeń i pull requestów, powrót `prod` do `dev`, synchronizacja wspólnych plików (`sync-shared.yml`) i audyt organizacji |
-| `containers/` | wspólny przepis na obraz aplikacji Next.js i jego próba bez AWS (zob. „Kontenery aplikacji”) |
+| `containers/` | wspólny przepis na obraz aplikacji Next.js, jego próba bez AWS i wdrożenie na serwery testowe (zob. „Kontenery aplikacji” i „Wdrożenia na serwery testowe”) |
 | `scripts/repo-setup.mjs` | rozsyła formularze, pliki agentów, etykiety (usuwa zbędne poza `autorelease:*`), dane „About”, ustawienia (także uprawnienia GitHub Actions) i reguły ochrony gałęzi; uzupełnia metadane zgłoszeń i PR (`meta`), migruje stare etykiety (`migrate-labels`), uruchamia synchronizację i audyt |
 | `renovate-config.json` | wspólne ustawienia Renovate: `"extends": ["github>Monorise-Team/.github:renovate-config"]` w `renovate.json` repozytorium |
 
@@ -40,5 +40,49 @@ Workflow buduje na ARM obraz `web` (serwer) i w produkcie `tools` (migracje, rej
 Certyfikaty baz AWS (RDS, Frankfurt) są w obrazach w `/etc/ssl/rds.pem`, a adres bazy na serwerze kończy się na `?sslmode=verify-full&sslrootcert=/etc/ssl/rds.pem`.
 
 Zmianę przepisu wypróbuj w jednym repozytorium przed scaleniem: wskaż tam na chwilę swoją gałąź w `uses: …@<gałąź>` i w `recipe-ref`. MonoriseCore ma własny `Dockerfile`, bo składa się z kilku serwerów.
+
+## Wdrożenia na serwery testowe
+
+Serwery testowe na AWS dostają kod tylko z gałęzi-wskaźnika `preview` (ADR-0097, ADR-0125). Każde repozytorium z serwerem ma `.github/workflows/deploy-preview.yml`, który wywołuje wspólny workflow o tej samej nazwie:
+
+```yaml
+name: Deploy Preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [prod]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Gałąź albo commit z dev
+        default: dev
+  push:
+    tags: ["preview-*"]
+
+permissions:
+  actions: write # start wdrożenia po przesunięciu gałęzi
+  contents: write # przesunięcie gałęzi preview
+  id-token: write # tymczasowy dostęp do AWS
+  packages: read
+
+jobs:
+  preview:
+    uses: Monorise-Team/.github/.github/workflows/deploy-preview.yml@main
+    with:
+      app: kivotasks
+```
+
+`app` to klucz z `modules/catalog` w MonoriseInfrastructure. MonoriseCore podaje też `targets` (cele z własnego `Dockerfile`) i `services` (swoje trzy serwery).
+
+Co się dzieje po „Run workflow” (`gh workflow run deploy-preview.yml`), przy pull requeście wydania albo po oznaczeniu `preview-<opis>`:
+
+1. `preview` przesuwa się do commita z `dev`, zawsze do przodu.
+2. Na `preview` powstają obrazy i przechodzą tę samą próbę co w CI.
+3. Obrazy trafiają do AWS, potem biegną migracje, a na końcu wchodzi nowy kod. Nieudane migracje zatrzymują wdrożenie i zostawiają stary kod. Kod, który nie wstaje, AWS wycofuje, a workflow kończy się błędem.
+
+Bez zmiennej repozytorium `AWS_ACCOUNT_ID` workflow tylko przesuwa gałąź. Gdy serwery testowe są usunięte albo śpią (noc, weekend), wysyła same obrazy: po postawieniu serwerów nowy kod wejdzie sam, a po pobudce trzeba uruchomić wdrożenie jeszcze raz.
+
+Skrypty (`containers/build.sh`, `move-preview.sh`, `deploy.sh`) mają testy na sztucznym AWS: `node --test containers/*.test.mjs`. MonoriseWebsite działa na Vercel i ma własny workflow.
 
 Zasady opisuje [CONTRIBUTING.md](CONTRIBUTING.md).

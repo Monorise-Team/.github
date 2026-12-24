@@ -18,9 +18,11 @@ jobs:
         with:
           node-version: 22
       - name: Scripts parse
-        run: for f in scripts/*.mjs scripts/lib/*.mjs; do node --check "$f"; done
+        run: for f in scripts/*.mjs scripts/lib/*.mjs containers/*.mjs; do node --check "$f"; done
+      - name: Container scripts pass shellcheck
+        run: shellcheck containers/*.sh
       - name: Unit tests pass
-        run: node --test scripts/lib/*.test.mjs
+        run: node --test scripts/lib/*.test.mjs containers/*.test.mjs
       - name: Issue forms match the templates
         run: node scripts/repo-setup.mjs forms .github .github --check
       - name: Agent files match the templates
