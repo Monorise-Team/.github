@@ -211,6 +211,7 @@ async function main() {
   const logs = execFileSync("sh", ["-c", `docker logs ${names.web} 2>&1`], { encoding: "utf8" });
   const broken = logs.match(/.*(?:Cannot find (?:module|package)|permission denied|authentication failed|EACCES).*/i);
   if (broken) fail(`Błąd w logach serwera: ${broken[0]}`);
+  console.log(logs.split("\n").slice(-40).join("\n"));
   if (docker(["exec", names.web, "id", "-u"]) === "0") fail("Serwer działa jako root");
   const before = Date.now();
   docker(["stop", "--time", "20", names.web]);
