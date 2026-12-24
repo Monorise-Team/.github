@@ -1,5 +1,5 @@
 # Obraz aplikacji Next.js (produkty, MonorisePortal, MonoriseAdmin) na procesorze ARM, takim jak w AWS (ADR-0066,
-# ADR-0125), i jego próba bez AWS (containers/smoke.mjs). Nic nie wysyła; wdrożenia dojdą z MonoriseInfrastructure.
+# ADR-0125), i jego próba bez AWS (containers/smoke.mjs). Nic nie wysyła; wdraża deploy-preview.yml.
 #
 # Repozytorium ma `apps/web/container.json` i wywołuje workflow jedną linijką:
 #
@@ -44,13 +44,6 @@ jobs:
       - name: Build
         env:
           GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          targets=web
-          if jq --exit-status .product apps/web/container.json > /dev/null; then targets="tools web"; fi
-          for target in $targets; do
-            docker build --file .monorise/containers/web.Dockerfile --target "$target" \
-              --secret id=github_packages_token,env=GITHUB_PACKAGES_TOKEN --tag "monorise-app-$target" .
-          done
-          docker image ls --filter "reference=monorise-app-*"
+        run: .monorise/containers/build.sh
       - name: Run
         run: node .monorise/containers/smoke.mjs monorise-app
