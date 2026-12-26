@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="195" viewBox="0 0 350 195" fill="none"><style>
+  .t{font:600 18px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif;fill:#a78bfa}
+  .s{font:600 14px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif;fill:#c0caf5}
+  .b{font:700 14px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif;fill:#c0caf5}
+  .m{font:400 12px 'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif;fill:#7c84a8}
+  .f{opacity:0;animation:fade .3s ease-in-out forwards}
+  @keyframes fade{to{opacity:1}}
+  @keyframes ring{from{stroke-dashoffset:251.3}}
+  @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+</style>
+  <rect x=".5" y=".5" width="349" height="194" rx="4.5" fill="#0d1117"/>
+  <text x="25" y="35" class="t f">Najczęstsze języki</text>
+  <mask id="bar"><rect width="300" height="8" rx="5" fill="#fff"/></mask>
+  <g transform="translate(25,55)" mask="url(#bar)"><rect x="0.00" width="289.36" height="8" fill="#3178c6"/><rect x="289.36" width="4.60" height="8" fill="#f1e05a"/><rect x="293.96" width="2.56" height="8" fill="#336790"/><rect x="296.52" width="2.32" height="8" fill="#e34c26"/><rect x="298.84" width="0.62" height="8" fill="#844FBA"/><rect x="299.45" width="0.18" height="8" fill="#89e051"/><rect x="299.64" width="0.18" height="8" fill="#663399"/><rect x="299.82" width="0.14" height="8" fill="#dea584"/></g>
+  <g transform="translate(25,90)" class="f" style="animation-delay:450ms">
+    <circle cx="5" cy="6" r="5" fill="#3178c6"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">TypeScript 96.45%</text></g><g transform="translate(175,90)" class="f" style="animation-delay:600ms">
+    <circle cx="5" cy="6" r="5" fill="#f1e05a"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">JavaScript 1.53%</text></g><g transform="translate(25,115)" class="f" style="animation-delay:750ms">
+    <circle cx="5" cy="6" r="5" fill="#336790"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">PLpgSQL 0.85%</text></g><g transform="translate(175,115)" class="f" style="animation-delay:900ms">
+    <circle cx="5" cy="6" r="5" fill="#e34c26"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">HTML 0.77%</text></g><g transform="translate(25,140)" class="f" style="animation-delay:1050ms">
+    <circle cx="5" cy="6" r="5" fill="#844FBA"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">HCL 0.21%</text></g><g transform="translate(175,140)" class="f" style="animation-delay:1200ms">
+    <circle cx="5" cy="6" r="5" fill="#89e051"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">Shell 0.06%</text></g><g transform="translate(25,165)" class="f" style="animation-delay:1350ms">
+    <circle cx="5" cy="6" r="5" fill="#663399"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">CSS 0.06%</text></g><g transform="translate(175,165)" class="f" style="animation-delay:1500ms">
+    <circle cx="5" cy="6" r="5" fill="#dea584"/><text x="15" y="10" class="m" style="fill:#c0caf5;font-size:11px">Rust 0.05%</text></g></svg>
